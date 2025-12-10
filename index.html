@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solución Numérica de Problemas Reales</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Proyecto Final Metodos Numericos I </h1>
+            <p class="subtitle">Solución Numérica de Problemas Reales por Interpolación • Ecuaciones Diferenciales • Integración Numérica</p>
+            <p class="subtitle"> Estudiante: Pilco Pinto Lizbeth</p>
+        </header>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" data-tab="interpolation">
+                Interpolación
+            </button>
+            <button class="tab-btn" data-tab="differential">
+                Ecuaciones Diferenciales
+            </button>
+            <button class="tab-btn" data-tab="integration">
+                Integración
+            </button>
+        </div>
+        
+        <!-- SECCIÓN INTERPOLACIÓN -->
+        <div id="interpolation" class="content active">
+            <!-- Problema 1: Temperatura -->
+            <div class="problem">
+                <div class="problem-title">
+                    <div class="problem-icon">🌡️</div>
+                    <h3>Problema 1: Temperatura en un Día</h3>
+                </div>
+                
+                <div class="problem-description">
+                    <p>Se registró la temperatura a lo largo de un día en diferentes horas:</p>
+                    <ul>
+                        <li>6:00 AM → 45°C</li>
+                        <li>8:00 AM → 52°C</li>
+                        <li>12:00 PM → 65°C</li>
+                        <li>4:00 PM → 70°C</li>
+                        <li>8:00 PM → 58°C</li>
+                    </ul>
+                    <p>Calcula la temperatura en cualquier hora del día usando diferentes métodos de interpolación.</p>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="hour">Hora a interpolar (formato 24h):</label>
+                            <input type="number" id="hour" min="0" max="24" step="0.5" value="10.5">
+                            <small>Ejemplo: 10.5 = 10:30 AM</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="calculate-btn" onclick="calculateInterpolation()">
+                        Calcular Interpolación
+                    </button>
+                    <button class="reset-btn" onclick="resetInterpolation()">
+                        Restablecer
+                    </button>
+                </div>
+                
+                <!-- Resultados Interpolación -->
+                <div id="interpolation-results" class="results" style="display: none;">
+                    <div class="result-title">
+                        <span> Resultados de Interpolación</span>
+                        <span class="badge badge-success" id="interpolation-status"></span>
+                    </div>
+                    
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <div class="result-label">
+                                <span> Método de Lagrange</span>
+                            </div>
+                            <div class="result-value" id="lagrange-result">--</div>
+                            <div class="result-details">
+                                <strong>Precisión:</strong> <span id="lagrange-precision">--</span><br>
+                                <strong>Evaluado en:</strong> <span id="lagrange-hour">--</span> horas
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-label">
+                                <span> Método de Newton</span>
+                            </div>
+                            <div class="result-value" id="newton-result">--</div>
+                            <div class="result-details">
+                                <strong>Precisión:</strong> <span id="newton-precision">--</span><br>
+                                <strong>Evaluado en:</strong> <span id="newton-hour">--</span> horas
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-label">
+                                <span> Spline Cúbico</span>
+                            </div>
+                            <div class="result-value" id="spline-result">--</div>
+                            <div class="result-details">
+                                <strong>Precisión:</strong> <span id="spline-precision">--</span><br>
+                                <strong>Evaluado en:</strong> <span id="spline-hour">--</span> horas
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title"> Gráfico de Temperatura vs Hora</div>
+                        <canvas id="interpolationChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title"> Comparación de Métodos</div>
+                        <canvas id="methodsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN ECUACIONES DIFERENCIALES -->
+        <div id="differential" class="content">
+            <!-- Problema 2: Cohete -->
+            <div class="problem">
+                <div class="problem-title">
+                    <div class="problem-icon"></div>
+                    <h3>Problema 2: Cohete Espacial</h3>
+                </div>
+                
+                <div class="problem-description">
+                    <p>Un cohete despega con velocidad inicial de 100 m/s. La ecuación diferencial que describe su velocidad es:</p>
+                    <p><strong>dv/dt = 9.8 - 0.1v²</strong></p>
+                    <p>Donde:
+                        <ul>
+                            <li>v = velocidad (m/s)</li>
+                            <li>t = tiempo (s)</li>
+                            <li>9.8 = aceleración gravitatoria (m/s²)</li>
+                            <li>0.1 = coeficiente de resistencia del aire</li>
+                        </ul>
+                    </p>
+                    <p>Resuelve la EDO para diferentes intervalos de tiempo.</p>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="time-interval">Tiempo total (segundos):</label>
+                            <input type="number" id="time-interval" min="1" max="100" step="1" value="10">
+                        </div>
+                        <div class="input-field">
+                            <label for="step-size">Tamaño de paso (Δt):</label>
+                            <input type="number" id="step-size" min="0.1" max="2" step="0.1" value="0.5">
+                            <small>Valor más pequeño = mayor precisión</small>
+                        </div>
+                        <div class="input-field">
+                            <label for="initial-velocity">Velocidad inicial (m/s):</label>
+                            <input type="number" id="initial-velocity" min="0" max="500" step="10" value="100">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="calculate-btn" onclick="calculateDifferential()">
+                        Resolver EDO
+                    </button>
+                    <button class="reset-btn" onclick="resetDifferential()">
+                        Restablecer
+                    </button>
+                </div>
+                
+                <!-- Resultados EDO -->
+                <div id="differential-results" class="results" style="display: none;">
+                    <div class="result-title">
+                        <span> Solución de la Ecuación Diferencial</span>
+                        <span class="badge badge-success" id="differential-status"></span>
+                    </div>
+                    
+                    <div class="method-cards">
+                        <div class="method-card euler">
+                            <div class="method-header">
+                                <div class="method-icon"></div>
+                                <div class="method-name">Método de Euler</div>
+                            </div>
+                            <div class="result-value" id="euler-result">--</div>
+                            <div class="result-details">
+                                <strong>Velocidad final:</strong> <span id="euler-velocity">--</span> m/s<br>
+                                <strong>Error estimado:</strong> <span id="euler-error">--</span>%<br>
+                                <strong>Iteraciones:</strong> <span id="euler-iterations">--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card runge-kutta">
+                            <div class="method-header">
+                                <div class="method-icon"></div>
+                                <div class="method-name">Runge-Kutta (4to orden)</div>
+                            </div>
+                            <div class="result-value" id="rk-result">--</div>
+                            <div class="result-details">
+                                <strong>Velocidad final:</strong> <span id="rk-velocity">--</span> m/s<br>
+                                <strong>Error estimado:</strong> <span id="rk-error">--</span>%<br>
+                                <strong>Iteraciones:</strong> <span id="rk-iterations">--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card punto-medio">
+                            <div class="method-header">
+                                <div class="method-icon"></div>
+                                <div class="method-name">Método del Punto Medio</div>
+                            </div>
+                            <div class="result-value" id="midpoint-result">--</div>
+                            <div class="result-details">
+                                <strong>Velocidad final:</strong> <span id="midpoint-velocity">--</span> m/s<br>
+                                <strong>Error estimado:</strong> <span id="midpoint-error">--</span>%<br>
+                                <strong>Iteraciones:</strong> <span id="midpoint-iterations">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">Velocidad vs Tiempo</div>
+                        <canvas id="differentialChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title"> Comparación de Métodos</div>
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">Tabla de Resultados</div>
+                        <table class="data-table" id="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Tiempo (s)</th>
+                                    <th>Euler (m/s)</th>
+                                    <th>Runge-Kutta (m/s)</th>
+                                    <th>Punto Medio (m/s)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-body">
+                                <!-- Los datos se llenarán con JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN INTEGRACIÓN -->
+        <div id="integration" class="content">
+            <!-- Problema 3: Río -->
+            <div class="problem">
+                <div class="problem-title">
+                    <div class="problem-icon"></div>
+                    <h3>Problema 3: Caudal de un Río</h3>
+                </div>
+                
+                <div class="problem-description">
+                    <p>Se necesita calcular el caudal de un río midiendo la velocidad en diferentes puntos.</p>
+                    <p>El ancho del río es de 20 metros. Las mediciones de velocidad (m/s) son:</p>
+                    <ul>
+                        <li>En la orilla: 0 m/s</li>
+                        <li>A 5m: 1.2 m/s</li>
+                        <li>A 10m: 2.1 m/s</li>
+                        <li>A 15m: 1.8 m/s</li>
+                        <li>En la otra orilla: 0 m/s</li>
+                    </ul>
+                    <p>El caudal Q se calcula como: <strong>Q = ∫ v(x) dx</strong></p>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="river-width">Ancho del río (metros):</label>
+                            <input type="number" id="river-width" min="5" max="100" step="5" value="20">
+                        </div>
+                        <div class="input-field">
+                            <label for="measurement-points">Número de puntos de medición:</label>
+                            <select id="measurement-points">
+                                <option value="5">5 puntos</option>
+                                <option value="7">7 puntos</option>
+                                <option value="9" selected>9 puntos</option>
+                                <option value="11">11 puntos</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="river-depth">Profundidad promedio (metros):</label>
+                            <input type="number" id="river-depth" min="0.5" max="10" step="0.5" value="3">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="calculate-btn" onclick="calculateIntegration()">
+                        Calcular Caudal
+                    </button>
+                    <button class="reset-btn" onclick="resetIntegration()">
+                        Restablecer
+                    </button>
+                </div>
+                
+                <!-- Resultados Integración -->
+                <div id="integration-results" class="results" style="display: none;">
+                    <div class="result-title">
+                        <span> Resultados del Caudal</span>
+                        <span class="badge badge-success" id="integration-status"></span>
+                    </div>
+                    
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <div class="result-label">
+                                <span> Regla del Trapecio</span>
+                            </div>
+                            <div class="result-value" id="trapezoid-result">--</div>
+                            <div class="result-details">
+                                <strong>Caudal:</strong> <span id="trapezoid-flow">--</span> m³/s<br>
+                                <strong>Error relativo:</strong> <span id="trapezoid-error">--</span>%<br>
+                                <strong>Precisión:</strong> <span id="trapezoid-accuracy">--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-label">
+                                <span> Regla de Simpson 1/3</span>
+                            </div>
+                            <div class="result-value" id="simpson-result">--</div>
+                            <div class="result-details">
+                                <strong>Caudal:</strong> <span id="simpson-flow">--</span> m³/s<br>
+                                <strong>Error relativo:</strong> <span id="simpson-error">--</span>%<br>
+                                <strong>Precisión:</strong> <span id="simpson-accuracy">--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="result-label">
+                                <span> Método de Rectángulos</span>
+                            </div>
+                            <div class="result-value" id="rectangles-result">--</div>
+                            <div class="result-details">
+                                <strong>Caudal:</strong> <span id="rectangles-flow">--</span> m³/s<br>
+                                <strong>Error relativo:</strong> <span id="rectangles-error">--</span>%<br>
+                                <strong>Precisión:</strong> <span id="rectangles-accuracy">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Estadísticas -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Caudal Promedio</div>
+                            <div class="stat-value" id="average-flow">--</div>
+                            <small>m³/s</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Método Más Preciso</div>
+                            <div class="stat-value" id="best-method">--</div>
+                            <small>menor error</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Error Máximo</div>
+                            <div class="stat-value" id="max-error">--</div>
+                            <small>%</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Volumen por Hora</div>
+                            <div class="stat-value" id="hourly-volume">--</div>
+                            <small>m³/h</small>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title"> Perfil de Velocidad del Río</div>
+                        <canvas id="integrationChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title"> Comparación de Métodos de Integración</div>
+                        <canvas id="integrationMethodsChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title"> Datos de Mediciones</div>
+                        <table class="data-table" id="measurements-table">
+                            <thead>
+                                <tr>
+                                    <th>Posición (m)</th>
+                                    <th>Velocidad (m/s)</th>
+                                    <th>Área (m²)</th>
+                                    <th>Caudal Parcial (m³/s)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="measurements-body">
+                                <!-- Los datos se llenarán con JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2/2025 Proyecto Final | Métodos Numéricos I</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-light);">
+                Interpolación • Ecuaciones Diferenciales • Integración Numérica
+            </p>
+        </div>
+    </div>
+    
+    <script src="calculations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
